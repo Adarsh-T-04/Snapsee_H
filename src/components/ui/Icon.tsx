@@ -8,8 +8,7 @@ interface IconProps extends React.SVGProps<SVGSVGElement> {
 }
 
 export function DynamicIcon({ name, size = 20, className = "", ...props }: IconProps) {
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  const IconComponent = (LucideIcons as any)[name] || LucideIcons.Sparkles;
+  const iconsRecord = LucideIcons as unknown as Record<string, React.ComponentType<{ size?: number | string; className?: string }>>;
+  const IconComponent = iconsRecord[name] || LucideIcons.Sparkles;
   return <IconComponent size={size} className={className} {...props} />;
 }
-

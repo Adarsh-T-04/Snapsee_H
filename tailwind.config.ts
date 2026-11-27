@@ -12,36 +12,54 @@ const config: Config = {
       colors: {
         background: "var(--background)",
         foreground: "var(--foreground)",
+        velora: {
+          ivory: "#F5F0E7",
+          beige: "#E8DDCB",
+          terracotta: "#C66A3D",
+          terracottaHover: "#B25C31",
+          terracottaLight: "#F8ECE4",
+          charcoal: "#24221F",
+          charcoalLight: "#383531",
+          taupe: "#B9A995",
+          taupeLight: "#E2D8CC",
+          white: "#FFFFFF",
+          muted: "#78726A",
+        },
         agency: {
-          dark: "#08080A",
-          darker: "#030304",
-          card: "#121217",
-          cardBorder: "#23232D",
-          orange: "#FF5E1E",
-          orangeHover: "#FF753E",
-          orangeGlow: "rgba(255, 94, 30, 0.25)",
-          purple: "#8B5CF6",
-          purpleHover: "#A78BFA",
-          purpleGlow: "rgba(139, 92, 246, 0.25)",
+          dark: "#24221F",
+          darker: "#1A1816",
+          card: "#FFFFFF",
+          orange: "#C66A3D",
+          orangeHover: "#B25C31",
         },
       },
       fontFamily: {
-        sans: ["var(--font-inter)", "sans-serif"],
-        display: ["var(--font-syne)", "sans-serif"],
+        serif: ["'Cormorant Garamond'", "Georgia", "serif"],
+        sans: ["'Plus Jakarta Sans'", "Inter", "-apple-system", "sans-serif"],
+        editorial: ["'Cormorant Garamond'", "Georgia", "serif"],
       },
-      backgroundImage: {
-        "gradient-radial": "radial-gradient(var(--tw-gradient-stops))",
-        "agency-gradient": "linear-gradient(135deg, #FF5E1E 0%, #8B5CF6 100%)",
-        "agency-gradient-subtle": "linear-gradient(135deg, rgba(255,94,30,0.12) 0%, rgba(139,92,246,0.12) 100%)",
+      boxShadow: {
+        soft: "0 10px 30px -10px rgba(36, 34, 31, 0.06)",
+        float: "0 20px 45px -15px rgba(36, 34, 31, 0.08)",
+        elevated: "0 25px 60px -15px rgba(36, 34, 31, 0.12)",
       },
       animation: {
-        "pulse-slow": "pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite",
-        "float": "float 6s ease-in-out infinite",
+        "float-slow": "float 8s ease-in-out infinite",
+        "float-reverse": "floatReverse 9s ease-in-out infinite",
+        "pulse-subtle": "pulseSubtle 4s ease-in-out infinite",
       },
       keyframes: {
         float: {
-          "0%, 100%": { transform: "translateY(0)" },
-          "50%": { transform: "translateY(-10px)" },
+          "0%, 100%": { transform: "translateY(0px) rotate(0deg)" },
+          "50%": { transform: "translateY(-10px) rotate(1deg)" },
+        },
+        floatReverse: {
+          "0%, 100%": { transform: "translateY(0px) rotate(0deg)" },
+          "50%": { transform: "translateY(10px) rotate(-1deg)" },
+        },
+        pulseSubtle: {
+          "0%, 100%": { opacity: "0.85" },
+          "50%": { opacity: "1" },
         },
       },
     },
@@ -49,4 +67,3 @@ const config: Config = {
   plugins: [],
 };
 export default config;
-

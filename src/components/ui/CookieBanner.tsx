@@ -22,37 +22,36 @@ export function CookieBanner() {
   if (!show) return null;
 
   return (
-    <div className="fixed bottom-4 left-4 right-4 sm:left-6 sm:right-auto sm:max-w-md z-50 animate-in slide-in-from-bottom duration-300">
-      <div className="p-4 rounded-2xl bg-agency-card/95 border border-white/10 backdrop-blur-xl shadow-2xl flex flex-col gap-3">
+    <div className="fixed bottom-6 left-6 right-6 sm:left-8 sm:right-auto sm:max-w-md z-50 animate-in slide-in-from-bottom duration-300">
+      <div className="p-5 rounded-2xl bg-[#FFFFFF] border border-[#B9A995]/40 shadow-[0_20px_45px_-15px_rgba(36,34,31,0.12)] flex flex-col gap-3">
         <div className="flex items-start justify-between gap-3">
-          <div className="flex items-center gap-2 text-agency-orange">
-            <Cookie size={18} />
-            <span className="text-sm font-bold text-white">Privacy & Analytics</span>
+          <div className="flex items-center gap-2 text-[#C66A3D]">
+            <Cookie size={16} />
+            <span className="text-xs uppercase tracking-wider font-semibold text-[#24221F]">Privacy &amp; Experience</span>
           </div>
           <button
             onClick={() => setShow(false)}
-            className="text-zinc-500 hover:text-white"
+            className="text-[#78726A] hover:text-[#24221F] transition-colors"
             aria-label="Close"
           >
-            <X size={16} />
+            <X size={15} />
           </button>
         </div>
-        <p className="text-xs text-zinc-400 leading-relaxed">
-          We use essential analytics and campaign pixels to measure ad performance and improve your browsing experience. By continuing, you agree to our{" "}
-          <Link href="/privacy" className="text-agency-orange underline">
+        <p className="text-xs text-[#5A5752] leading-relaxed font-light">
+          We use minimal analytics to understand studio readership and refine your browsing experience. By continuing, you agree to our{" "}
+          <Link href="/privacy" className="text-[#C66A3D] underline">
             Privacy Policy
           </Link>.
         </p>
         <div className="flex items-center justify-end gap-2 pt-1">
           <button
             onClick={acceptConsent}
-            className="px-4 py-1.5 rounded-lg bg-agency-gradient text-xs font-bold text-white shadow-md hover:opacity-90"
+            className="px-5 py-2 rounded-full bg-[#C66A3D] hover:bg-[#B25C31] text-xs font-semibold text-white shadow-sm transition-colors"
           >
-            Accept & Continue
+            Accept
           </button>
         </div>
       </div>
     </div>
   );
 }
-

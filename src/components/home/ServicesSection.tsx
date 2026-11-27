@@ -1,90 +1,133 @@
-import React from "react";
+"use client";
+
+import React, { useState } from "react";
 import Link from "next/link";
-import { ArrowRight, CheckCircle2 } from "lucide-react";
-import { DynamicIcon } from "@/components/ui/Icon";
-import { initialServices } from "@/lib/data-store";
+import { ArrowUpRight, ArrowRight, Check } from "lucide-react";
 
 export function ServicesSection() {
-  // Showcase top 6 featured services on homepage
-  const featured = initialServices.slice(0, 6);
+  const [hoveredIdx, setHoveredIdx] = useState<number | null>(null);
+
+  const services = [
+    {
+      num: "01",
+      title: "Brand Identity",
+      highlight: "Distinctive Visual Signatures",
+      description: "From market positioning and brand manifestos to custom typography, bespoke logomarks, and tactile packaging suites that command premium perception.",
+      deliverables: ["Visual Identity Guidelines", "Logo & Monogram Suite", "Typographic Hierarchy", "Packaging & Print Collateral", "Brand Voice & Positioning"],
+      link: "/services#brand-identity",
+    },
+    {
+      num: "02",
+      title: "Web Design",
+      highlight: "Editorial Digital Flagships",
+      description: "Bespoke digital experiences built on Next.js, tailored Figma design systems, fluid micro-interactions, and conversion-focused architecture.",
+      deliverables: ["Editorial Website Design", "E-Commerce Flagship Stores", "Full-Stack Next.js Architecture", "Interactive 3D Elements", "Speed & CRO Optimization"],
+      link: "/services#web-design",
+    },
+    {
+      num: "03",
+      title: "Product Design",
+      highlight: "Intuitive Digital Interfaces",
+      description: "Complex software and mobile user experiences sculpted with clarity, high visual finish, and meticulous attention to user workflows and behavioral design.",
+      deliverables: ["User Interface & UX Research", "Mobile & Web Applications", "Interactive Prototyping", "Design System Component Libraries", "Usability Testing"],
+      link: "/services#product-design",
+    },
+    {
+      num: "04",
+      title: "Motion Design",
+      highlight: "Kinetic Storytelling & 3D",
+      description: "Expressive motion graphics, architectural 3D product visualizations, kinetic typography, and atmospheric brand reels that capture attention instantly.",
+      deliverables: ["Abstract 3D Visuals", "Kinetic Typography", "Micro-Interaction Motion", "Brand Launch Teasers", "Digital Social Lookbooks"],
+      link: "/services#motion-design",
+    },
+  ];
 
   return (
-    <section className="py-24 relative bg-agency-dark">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section className="py-24 sm:py-36 bg-[#F5F0E7] border-t border-[#B9A995]/20" id="services">
+      <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
+        
+        {/* Section Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
           <div>
-            <span className="text-xs font-bold uppercase tracking-widest text-agency-orange">
-              Full-Spectrum Capabilities
-            </span>
-            <h2 className="text-3xl sm:text-5xl font-black text-white tracking-tight mt-2">
-              Everything Your Brand Needs <br />
-              <span className="text-gradient-agency">To Scale Predictably</span>
+            <div className="flex items-center gap-2 mb-3">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#C66A3D]" />
+              <span className="text-xs uppercase tracking-[0.2em] font-semibold text-[#78726A]">
+                Disciplines &amp; Capabilities
+              </span>
+            </div>
+            <h2 className="font-editorial text-4xl sm:text-6xl font-normal text-[#24221F] tracking-tight">
+              Studio <span className="italic font-normal text-[#C66A3D]">services &amp; expertise</span>.
             </h2>
           </div>
-          <Link
-            href="/services"
-            className="inline-flex items-center gap-2 text-sm font-bold text-white hover:text-agency-orange transition-colors group"
-          >
-            <span>Explore All 14 Agency Services</span>
-            <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform" />
-          </Link>
+
+          <p className="text-xs sm:text-sm text-[#78726A] max-w-sm font-light">
+            We focus deeply on four synergistic design disciplines to build cohesive, high-impact brands.
+          </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {featured.map((srv) => (
+        {/* Clean Horizontal Services Layout */}
+        <div className="divide-y divide-[#B9A995]/30 border-y border-[#B9A995]/30">
+          {services.map((service, idx) => (
             <div
-              key={srv.id}
-              className="card-glass rounded-2xl p-8 flex flex-col justify-between card-glass-hover relative group overflow-hidden"
+              key={service.num}
+              onMouseEnter={() => setHoveredIdx(idx)}
+              onMouseLeave={() => setHoveredIdx(null)}
+              className={`py-12 sm:py-16 transition-all duration-300 ${
+                hoveredIdx === idx ? "bg-[#E8DDCB]/30 px-6 -mx-6 rounded-2xl" : ""
+              }`}
             >
-              {/* Top Accent Gradient Border */}
-              <div className="absolute top-0 left-0 right-0 h-1 bg-transparent group-hover:bg-agency-gradient transition-all duration-300"></div>
-
-              <div>
-                <div className="flex items-center justify-between mb-6">
-                  <div className="w-12 h-12 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-agency-orange group-hover:scale-110 group-hover:bg-agency-orange/10 group-hover:border-agency-orange/30 transition-all duration-300">
-                    <DynamicIcon name={srv.icon} size={24} />
-                  </div>
-                  {srv.badge && (
-                    <span className="text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-agency-purple/10 text-agency-purple border border-agency-purple/20">
-                      {srv.badge}
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                
+                {/* Number & Primary Title */}
+                <div className="lg:col-span-4 flex items-start gap-6">
+                  <span className="font-mono text-xs uppercase tracking-widest text-[#78726A] pt-2">
+                    {service.num}
+                  </span>
+                  <div>
+                    <h3 className="font-editorial text-3xl sm:text-4xl lg:text-5xl font-normal text-[#24221F] hover:text-[#C66A3D] transition-colors leading-tight">
+                      {service.title}
+                    </h3>
+                    <span className="font-editorial italic text-base text-[#C66A3D] mt-1 block font-normal">
+                      {service.highlight}
                     </span>
-                  )}
-                </div>
-
-                <h3 className="text-xl font-bold text-white group-hover:text-agency-orange transition-colors">
-                  {srv.title}
-                </h3>
-                <p className="mt-3 text-sm text-zinc-400 leading-relaxed">
-                  {srv.shortDesc}
-                </p>
-
-                <div className="mt-6 pt-6 border-t border-white/5 space-y-2">
-                  <div className="text-[11px] uppercase tracking-wider text-zinc-500 font-semibold mb-2">
-                    Key Deliverables:
                   </div>
-                  {srv.deliverables.slice(0, 2).map((del, i) => (
-                    <div key={i} className="flex items-start gap-2 text-xs text-zinc-300">
-                      <CheckCircle2 size={13} className="text-agency-orange shrink-0 mt-0.5" />
-                      <span>{del}</span>
-                    </div>
-                  ))}
                 </div>
-              </div>
 
-              <div className="mt-8 pt-4">
-                <Link
-                  href={`/services#${srv.slug}`}
-                  className="inline-flex items-center gap-1.5 text-xs font-bold text-zinc-300 group-hover:text-white transition-colors"
-                >
-                  <span>Learn methodology & deliverables</span>
-                  <ArrowRight size={13} className="group-hover:translate-x-1 transition-transform" />
-                </Link>
+                {/* Description */}
+                <div className="lg:col-span-4">
+                  <p className="text-xs sm:text-sm text-[#5A5752] leading-relaxed font-light">
+                    {service.description}
+                  </p>
+                </div>
+
+                {/* Deliverables & Link */}
+                <div className="lg:col-span-4 flex flex-col justify-between sm:items-end space-y-6">
+                  <div className="flex flex-wrap sm:justify-end gap-2">
+                    {service.deliverables.map((item, dIdx) => (
+                      <span
+                        key={dIdx}
+                        className="px-3 py-1 rounded-full text-[10px] uppercase tracking-wider bg-[#FFFFFF] border border-[#B9A995]/30 text-[#5A5752]"
+                      >
+                        {item}
+                      </span>
+                    ))}
+                  </div>
+
+                  <Link
+                    href={service.link}
+                    className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-[#C66A3D] hover:text-[#B25C31] group"
+                  >
+                    <span>Inquire Scope</span>
+                    <ArrowUpRight size={14} className="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+                  </Link>
+                </div>
+
               </div>
             </div>
           ))}
         </div>
+
       </div>
     </section>
   );
 }
-

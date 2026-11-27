@@ -1,39 +1,38 @@
 "use client";
 
+import React from "react";
 import Script from "next/script";
 
 export function AnalyticsScripts() {
-  const gaId = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID || "G-SNAPSEE2026";
-  const pixelId = process.env.NEXT_PUBLIC_META_PIXEL_ID || "987654321012345";
+  const gaId = process.env.NEXT_PUBLIC_GA_ID;
+  const pixelId = process.env.NEXT_PUBLIC_META_PIXEL_ID;
 
   return (
     <>
-      {/* Google Analytics GA4 */}
-      <Script
-        strategy="afterInteractive"
-        src={`https://www.googletagmanager.com/gtag/js?id=${gaId}`}
-      />
-      <Script
-        id="google-analytics-init"
-        strategy="afterInteractive"
-        dangerouslySetInnerHTML={{
-          __html: `
-            window.dataLayer = window.dataLayer || [];
-            function gtag(){dataLayer.push(arguments);}
-            gtag('js', new Date());
-            gtag('config', '${gaId}', {
-              page_path: window.location.pathname,
-            });
-          `,
-        }}
-      />
+      {/* Google Analytics 4 */}
+      {gaId && (
+        <>
+          <Script
+            src={`https://www.googletagmanager.com/gtag/js?id=${gaId}`}
+            strategy="afterInteractive"
+          />
+          <Script id="google-analytics" strategy="afterInteractive">
+            {`
+              window.dataLayer = window.dataLayer || [];
+              function gtag(){dataLayer.push(arguments);}
+              gtag('js', new Date());
+              gtag('config', '${gaId}', {
+                page_path: window.location.pathname,
+              });
+            `}
+          </Script>
+        </>
+      )}
 
-      {/* Meta (Facebook) Pixel */}
-      <Script
-        id="meta-pixel-init"
-        strategy="afterInteractive"
-        dangerouslySetInnerHTML={{
-          __html: `
+      {/* Meta Pixel (Facebook & Instagram) */}
+      {pixelId && (
+        <Script id="meta-pixel" strategy="afterInteractive">
+          {`
             !function(f,b,e,v,n,t,s)
             {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
             n.callMethod.apply(n,arguments):n.queue.push(arguments)};
@@ -44,9 +43,9 @@ export function AnalyticsScripts() {
             'https://connect.facebook.net/en_US/fbevents.js');
             fbq('init', '${pixelId}');
             fbq('track', 'PageView');
-          `,
-        }}
-      />
+          `}
+        </Script>
+      )}
     </>
   );
 }
@@ -54,17 +53,16 @@ export function AnalyticsScripts() {
 // Client helper to trigger conversion events
 export function trackConversionEvent(eventName: string, params?: Record<string, unknown>) {
   if (typeof window !== "undefined") {
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    if ((window as any).gtag) {
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any
-      (window as any).gtag("event", eventName, params);
+    const win = window as unknown as {
+      gtag?: (command: string, action: string, params?: Record<string, unknown>) => void;
+      fbq?: (command: string, action: string, params?: Record<string, unknown>) => void;
+    };
+    if (win.gtag) {
+      win.gtag("event", eventName, params);
     }
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    if ((window as any).fbq) {
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any
-      (window as any).fbq("track", eventName, params);
+    if (win.fbq) {
+      win.fbq("track", eventName, params);
     }
     console.log(`[Analytics Event] ${eventName}:`, params);
   }
 }
-
