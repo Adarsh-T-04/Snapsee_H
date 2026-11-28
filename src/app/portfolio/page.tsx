@@ -3,171 +3,209 @@
 import React, { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, TrendingUp, Sparkles, AlertCircle, CheckCircle, ExternalLink } from "lucide-react";
-import { initialProjects } from "@/lib/data-store";
+import { ArrowUpRight } from "lucide-react";
 
 export default function PortfolioPage() {
   const [activeCategory, setActiveCategory] = useState("ALL");
 
   const categories = [
     "ALL",
-    "Meta Ads & Creative Testing",
-    "Lead Generation & Performance Marketing",
-    "Google Ads & B2B SEO",
-    "Branding & Video Reels",
-    "Performance Marketing",
+    "Brand Identity",
+    "Web Design",
+    "Product Design",
+    "Motion Design",
+  ];
+
+  const projects = [
+    {
+      id: "maison-alabaster",
+      title: "Maison Alabaster",
+      category: "Brand Identity",
+      year: "2024",
+      image: "https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=1200&q=80",
+      client: "Luxury Fragrance House",
+      scope: "Visual Identity, Packaging & Editorial Lookbook",
+      summary: "A tactile, serene visual identity for an architectural perfumery house in Grasse. Crafted with embossed hot-foil letterpress on unbleached cotton paper.",
+    },
+    {
+      id: "aura-ceramics",
+      title: "Aura Ceramics",
+      category: "Web Design",
+      year: "2024",
+      image: "https://images.unsplash.com/photo-1578749556568-bc2c40e68b61?auto=format&fit=crop&w=1200&q=80",
+      client: "Artisanal Studio",
+      scope: "Editorial Web Architecture & Next.js Store",
+      summary: "A digital flagship balancing sub-second load times with poetic storytelling, custom typography, and minimalist e-commerce checkout flows.",
+    },
+    {
+      id: "kobe-atelier",
+      title: "Kobe Atelier",
+      category: "Brand Identity",
+      year: "2024",
+      image: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=80",
+      client: "Interior Architecture Practice",
+      scope: "Brand Strategy, Monogram Suite & Guidelines",
+      summary: "A quiet, monumental brand identity celebrating spatial volume, natural stone, and understated craftsmanship.",
+    },
+    {
+      id: "solene-objects",
+      title: "Solene Objects",
+      category: "Product Design",
+      year: "2024",
+      image: "https://images.unsplash.com/photo-1507652313519-d4e9174996dd?auto=format&fit=crop&w=1200&q=80",
+      client: "Contemporary Lighting Brand",
+      scope: "Product Industrial Design & Digital Lookbook",
+      summary: "Minimalist lighting systems designed with brushed brass and cast terracotta, paired with an interactive 3D digital viewer.",
+    },
+    {
+      id: "verre-kinfolk",
+      title: "Verre Living",
+      category: "Motion Design",
+      year: "2024",
+      image: "https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=1200&q=80",
+      client: "Architectural Homeware",
+      scope: "3D Kinetic Visuals & Campaign Art Direction",
+      summary: "Atmospheric 3D simulations celebrating light transmission through handmade mouth-blown borosilicate glassware.",
+    },
+    {
+      id: "elysian-studio",
+      title: "Elysian Digital",
+      category: "Web Design",
+      year: "2024",
+      image: "https://images.unsplash.com/photo-1497215728101-856f4ea42174?auto=format&fit=crop&w=1200&q=80",
+      client: "Design Consultancy",
+      scope: "Digital Platform & Interactive Archive",
+      summary: "Fluid portfolio indexing with generous white space, bespoke serif typography, and tactile cursor-reactive hover states.",
+    },
   ];
 
   const filtered = activeCategory === "ALL"
-    ? initialProjects
-    : initialProjects.filter(p => p.category.toLowerCase().includes(activeCategory.toLowerCase()) || p.category === activeCategory);
+    ? projects
+    : projects.filter(p => p.category === activeCategory);
 
   return (
-    <div className="pt-28 pb-24 bg-agency-dark min-h-screen">
-      {/* Hero Header */}
-      <section className="relative py-16 overflow-hidden">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-agency-purple/10 border border-agency-purple/30 text-xs font-bold text-agency-purple mb-6">
-            <Sparkles size={14} /> Real Numbers. Real Revenue.
+    <div className="pt-28 pb-24 bg-[#F5F0E7] min-h-screen text-[#24221F]">
+      
+      {/* Header */}
+      <section className="relative py-16 sm:py-24 overflow-hidden">
+        <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
+          
+          <div className="flex items-center gap-2 mb-4">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#C66A3D]" />
+            <span className="text-xs uppercase tracking-[0.2em] font-semibold text-[#78726A]">
+              Selected Archive
+            </span>
           </div>
-          <h1 className="text-4xl sm:text-6xl font-black text-white uppercase tracking-tight">
-            Case Studies &amp; <br />
-            <span className="text-gradient-agency">Performance Results</span>
+
+          <h1 className="font-editorial text-5xl sm:text-7xl lg:text-8xl font-normal tracking-tight text-[#24221F] max-w-4xl leading-[1.02]">
+            Commissions &amp; <br />
+            <span className="font-editorial italic font-normal text-[#C66A3D]">studio case studies</span>.
           </h1>
-          <p className="mt-6 text-base sm:text-xl text-zinc-400 max-w-3xl mx-auto leading-relaxed">
-            Explore how we help modern DTC brands, real estate giants, SaaS companies, and high-ticket service businesses scale through performance marketing.
+
+          <p className="mt-6 text-base sm:text-lg text-[#5A5752] font-light max-w-2xl leading-relaxed">
+            A curated body of work spanning brand strategy, editorial web engineering, tactile identity systems, and motion direction.
           </p>
 
-
-
-          {/* Filters */}
-          <div className="mt-12 flex flex-wrap items-center justify-center gap-2">
+          {/* Filter Pills */}
+          <div className="mt-12 flex flex-wrap items-center gap-2.5">
             {categories.map((cat) => (
               <button
                 key={cat}
                 onClick={() => setActiveCategory(cat)}
-                className={`px-5 py-2.5 rounded-full text-xs font-bold transition-all ${
+                className={`px-5 py-2.5 rounded-full text-xs font-semibold uppercase tracking-[0.14em] transition-all duration-300 ${
                   activeCategory === cat
-                    ? "bg-agency-gradient text-white shadow-lg shadow-agency-orange/20 scale-105"
-                    : "bg-white/5 border border-white/10 text-zinc-400 hover:text-white hover:bg-white/10"
+                    ? "bg-[#C66A3D] text-white shadow-[0_4px_16px_rgba(198,106,61,0.25)]"
+                    : "bg-[#FFFFFF] border border-[#B9A995]/30 text-[#78726A] hover:text-[#24221F] hover:border-[#24221F]"
                 }`}
               >
-                {cat === "ALL" ? "All Case Studies" : cat}
+                {cat}
               </button>
             ))}
           </div>
+
         </div>
       </section>
 
       {/* Projects Grid */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-12">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-10">
-          {filtered.map((proj) => (
+      <section className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 mt-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-12 lg:gap-16">
+          {filtered.map((proj, idx) => (
             <div
               key={proj.id}
-              id={proj.slug}
-              className="card-glass rounded-3xl overflow-hidden border border-white/10 flex flex-col justify-between card-glass-hover group"
+              className={`group flex flex-col justify-between ${idx % 2 === 1 ? "md:translate-y-12" : ""}`}
             >
-              <div>
-                {/* Image */}
-                <div className="relative h-72 w-full overflow-hidden bg-zinc-900">
-                  <Image
-                    src={proj.imageUrl}
-                    alt={proj.title}
-                    fill
-                    className="object-cover group-hover:scale-105 transition-transform duration-700"
-                    sizes="(max-width: 768px) 100vw, 50vw"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-agency-card via-black/40 to-transparent"></div>
-                  <div className="absolute top-4 left-4">
-                    <span className="px-3.5 py-1.5 rounded-full text-xs font-bold bg-black/80 text-white backdrop-blur-md border border-white/10">
-                      {proj.category}
-                    </span>
-                  </div>
-                  {proj.isDemo && (
-                    <div className="absolute top-4 right-4">
-                      <span className="px-3 py-1 rounded-full text-[11px] font-semibold bg-amber-500/20 text-amber-300 border border-amber-500/30 backdrop-blur-md">
-                        Demo Benchmark Model
-                      </span>
-                    </div>
-                  )}
-                </div>
-
-                {/* Content */}
-                <div className="p-8 space-y-6">
-                  <div>
-                    <span className="text-xs uppercase tracking-wider font-bold text-agency-orange">
-                      Brand / Client: {proj.clientName}
-                    </span>
-                    <h2 className="text-2xl font-black text-white mt-1 group-hover:text-agency-orange transition-colors">
-                      {proj.title}
-                    </h2>
-                  </div>
-
-                  <div>
-                    <h3 className="text-xs font-bold text-zinc-400 uppercase tracking-wider mb-1">
-                      Campaign Objective:
-                    </h3>
-                    <p className="text-xs sm:text-sm text-zinc-300 leading-relaxed">
-                      {proj.objective}
-                    </p>
-                  </div>
-
-                  <div>
-                    <h3 className="text-xs font-bold text-zinc-400 uppercase tracking-wider mb-1">
-                      Creative Execution:
-                    </h3>
-                    <p className="text-xs sm:text-sm text-zinc-400 leading-relaxed">
-                      {proj.creativeWork}
-                    </p>
-                  </div>
-
-                  {/* Results Metrics */}
-                  <div className="pt-4 border-t border-white/10">
-                    <h3 className="text-xs font-bold text-white uppercase tracking-wider mb-3 flex items-center gap-1.5">
-                      <TrendingUp size={14} className="text-agency-orange" />
-                      Key Performance Metrics Achieved:
-                    </h3>
-                    <div className="grid grid-cols-2 gap-3">
-                      {proj.resultsMetrics.map((m, idx) => (
-                        <div
-                          key={idx}
-                          className="p-3.5 rounded-2xl bg-white/5 border border-white/5"
-                        >
-                          <div className="text-xl font-black text-gradient-agency">
-                            {m.metric}
-                          </div>
-                          <div className="text-[11px] text-zinc-400 uppercase tracking-tight mt-0.5">
-                            {m.label}
-                          </div>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-
-                  {proj.caseStudy && (
-                    <div className="p-4 rounded-xl bg-agency-purple/10 border border-agency-purple/20 text-xs text-zinc-300 leading-relaxed">
-                      <span className="font-bold text-agency-purple">Strategic Breakthrough: </span>
-                      {proj.caseStudy}
-                    </div>
-                  )}
+              {/* Rounded Image Card with Natural Soft Shadow */}
+              <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[30px] bg-[#E8DDCB] shadow-[0_15px_40px_-15px_rgba(36,34,31,0.08)] border border-[#B9A995]/20 group-hover:shadow-[0_25px_55px_-15px_rgba(36,34,31,0.14)] transition-all duration-500">
+                <Image
+                  src={proj.image}
+                  alt={proj.title}
+                  fill
+                  className="object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
+                  sizes="(max-width: 768px) 100vw, 50vw"
+                />
+                
+                <div className="absolute top-5 right-5">
+                  <span className="px-3.5 py-1 rounded-full text-[10px] font-mono tracking-wider bg-[#FFFFFF]/90 backdrop-blur-md text-[#24221F] border border-[#B9A995]/20 shadow-sm">
+                    {proj.year}
+                  </span>
                 </div>
               </div>
 
-              <div className="p-8 pt-0">
-                <Link
-                  href={`/contact?service=${encodeURIComponent(proj.category)}`}
-                  className="w-full py-3.5 rounded-xl bg-agency-gradient text-white font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 shadow-lg shadow-agency-orange/20 hover:opacity-95 transition-all"
-                >
-                  <span>Replicate These Results For Your Brand</span>
-                  <ArrowRight size={14} />
-                </Link>
+              {/* Caption */}
+              <div className="pt-6">
+                <div className="flex items-center justify-between text-xs text-[#78726A] uppercase tracking-[0.16em] mb-2 font-medium">
+                  <span>{proj.category}</span>
+                  <span className="font-mono text-[#B9A995]">{proj.client}</span>
+                </div>
+
+                <h2 className="font-editorial text-3xl sm:text-4xl text-[#24221F] group-hover:text-[#C66A3D] transition-colors font-normal leading-snug">
+                  {proj.title}
+                </h2>
+
+                <p className="mt-2 text-xs sm:text-sm text-[#5A5752] leading-relaxed font-light">
+                  {proj.summary}
+                </p>
+
+                <div className="mt-4 pt-4 border-t border-[#B9A995]/20 flex items-center justify-between text-xs text-[#78726A]">
+                  <span className="font-light">{proj.scope}</span>
+                  <Link
+                    href={`/contact?project=${encodeURIComponent(proj.title)}`}
+                    className="inline-flex items-center gap-1 font-semibold text-[#C66A3D] hover:text-[#B25C31] uppercase tracking-wider text-[11px]"
+                  >
+                    <span>Inquire Similar</span>
+                    <ArrowUpRight size={13} />
+                  </Link>
+                </div>
               </div>
             </div>
           ))}
         </div>
       </section>
+
+      {/* Bottom CTA */}
+      <section className="max-w-4xl mx-auto px-6 sm:px-8 mt-36 text-center">
+        <div className="rounded-[32px] p-12 sm:p-16 bg-[#FFFFFF] border border-[#B9A995]/30 shadow-[0_20px_50px_-15px_rgba(36,34,31,0.08)] space-y-6">
+          <span className="text-xs uppercase tracking-[0.2em] font-semibold text-[#C66A3D] block">
+            Initiate a Collaboration
+          </span>
+          <h3 className="font-editorial text-3xl sm:text-5xl font-normal text-[#24221F]">
+            Have a project in mind?
+          </h3>
+          <p className="text-sm sm:text-base text-[#5A5752] font-light max-w-lg mx-auto">
+            We are currently scheduling commissions for the upcoming season. Let&apos;s discuss your brand vision.
+          </p>
+          <div className="pt-2">
+            <Link
+              href="/contact"
+              className="inline-flex items-center gap-2 px-8 py-4 rounded-full text-xs font-semibold uppercase tracking-wider text-white bg-[#C66A3D] hover:bg-[#B25C31] shadow-[0_8px_20px_rgba(198,106,61,0.25)] transition-all"
+            >
+              <span>Start a Conversation</span>
+              <ArrowUpRight size={14} />
+            </Link>
+          </div>
+        </div>
+      </section>
+
     </div>
   );
 }
-

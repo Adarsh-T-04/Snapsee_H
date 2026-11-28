@@ -1,45 +1,56 @@
 import React from "react";
 import Link from "next/link";
-import { 
-  ArrowRight, 
-  Sparkles, 
-  ShieldCheck, 
-  Target, 
-  Zap, 
-  Award, 
-  Users, 
-  TrendingUp 
-} from "lucide-react";
+import Image from "next/image";
+import { ArrowUpRight, Target, Sparkles } from "lucide-react";
 import { agencyTeamMembers, agencyAchievements } from "@/lib/data-store";
 
 export default function AboutPage() {
   return (
-    <div className="pt-28 pb-24 bg-agency-dark min-h-screen">
+    <div className="pt-28 pb-24 bg-[#F5F0E7] min-h-screen text-[#24221F]">
+      
       {/* Hero Header */}
-      <section className="relative py-16 overflow-hidden">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-agency-orange/10 border border-agency-orange/30 text-xs font-bold text-agency-orange mb-6">
-            <Sparkles size={14} /> The Agency Behind High-Growth Scaleups
+      <section className="relative py-16 sm:py-24 overflow-hidden">
+        <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
+          <div className="flex items-center gap-2 mb-4">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#C66A3D]" />
+            <span className="text-xs uppercase tracking-[0.2em] font-semibold text-[#78726A]">
+              The Studio &amp; Manifesto
+            </span>
           </div>
-          <h1 className="text-4xl sm:text-6xl font-black text-white uppercase tracking-tight">
-            We Are Growth Architects, <br />
-            <span className="text-gradient-agency">Not Just Media Buyers</span>
+
+          <h1 className="font-editorial text-5xl sm:text-7xl lg:text-8xl font-normal tracking-tight text-[#24221F] max-w-5xl leading-[1.02]">
+            Architects of <span className="font-editorial italic font-normal text-[#C66A3D]">enduring brands</span> &amp; refined digital craft.
           </h1>
-          <p className="mt-6 text-base sm:text-xl text-zinc-400 max-w-3xl mx-auto leading-relaxed">
-            Snapsee was founded on a simple premise: modern brands don&apos;t need vanity marketing. They need mathematically disciplined media buying, thumb-stopping creative production, and full-funnel CRO.
+
+          <p className="mt-6 text-base sm:text-xl text-[#5A5752] font-light max-w-2xl leading-relaxed">
+            Snapsee was founded on a deliberate premise: modern brands don&apos;t need fleeting noise. They require strategic clarity, editorial poise, and timeless visual systems.
           </p>
         </div>
       </section>
 
-      {/* Achievements Bar */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="card-glass rounded-3xl p-8 sm:p-12 border border-white/10 grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+      {/* Atmospheric Studio Photograph Banner */}
+      <section className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
+        <div className="relative aspect-[16/8] w-full rounded-[32px] overflow-hidden bg-[#E8DDCB] shadow-[0_20px_50px_-15px_rgba(36,34,31,0.08)] border border-[#B9A995]/25">
+          <Image
+            src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1600&q=80"
+            alt="Snapsee Design Studio Interior"
+            fill
+            className="object-cover"
+            sizes="100vw"
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#24221F]/30 via-transparent to-transparent pointer-events-none" />
+        </div>
+      </section>
+
+      {/* Operational Standards Bar */}
+      <section className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 mt-16">
+        <div className="rounded-[28px] p-8 sm:p-12 bg-[#FFFFFF] border border-[#B9A995]/30 shadow-[0_15px_40px_-15px_rgba(36,34,31,0.06)] grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
           {agencyAchievements.map((ach, idx) => (
-            <div key={idx} className="space-y-1">
-              <div className="text-4xl sm:text-5xl font-black text-white text-gradient-agency">
+            <div key={idx} className="space-y-1.5">
+              <div className="font-editorial text-4xl sm:text-5xl font-normal text-[#C66A3D]">
                 {ach.number}
               </div>
-              <div className="text-xs sm:text-sm text-zinc-400 font-medium">
+              <div className="text-xs sm:text-sm text-[#5A5752] font-light">
                 {ach.label}
               </div>
             </div>
@@ -48,59 +59,59 @@ export default function AboutPage() {
       </section>
 
       {/* Mission & Vision */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-24">
+      <section className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 mt-20">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-          <div className="card-glass rounded-3xl p-8 sm:p-10 border border-white/10 space-y-4">
-            <div className="w-12 h-12 rounded-2xl bg-agency-orange/10 text-agency-orange border border-agency-orange/20 flex items-center justify-center">
-              <Target size={24} />
+          <div className="rounded-[28px] p-8 sm:p-12 bg-[#FFFFFF] border border-[#B9A995]/30 shadow-[0_10px_30px_-10px_rgba(36,34,31,0.05)] space-y-5">
+            <div className="w-11 h-11 rounded-2xl bg-[#F5F0E7] text-[#C66A3D] border border-[#B9A995]/30 flex items-center justify-center">
+              <Target size={20} />
             </div>
-            <h2 className="text-2xl font-black text-white">Our Mission</h2>
-            <p className="text-sm text-zinc-300 leading-relaxed">
-              To empower ambitious businesses to unlock predictable, high-ROAS revenue scaling without wasting capital on vanity impressions or unscientific ad spend.
+            <h2 className="font-editorial text-3xl font-normal text-[#24221F]">Our Mission</h2>
+            <p className="text-sm sm:text-base text-[#5A5752] font-light leading-relaxed">
+              To partner with visionary businesses to build distinctive, high-performing brand identities and digital experiences that elevate market perception without clutter.
             </p>
           </div>
 
-          <div className="card-glass rounded-3xl p-8 sm:p-10 border border-white/10 space-y-4">
-            <div className="w-12 h-12 rounded-2xl bg-agency-purple/10 text-agency-purple border border-agency-purple/20 flex items-center justify-center">
-              <Sparkles size={24} />
+          <div className="rounded-[28px] p-8 sm:p-12 bg-[#FFFFFF] border border-[#B9A995]/30 shadow-[0_10px_30px_-10px_rgba(36,34,31,0.05)] space-y-5">
+            <div className="w-11 h-11 rounded-2xl bg-[#F5F0E7] text-[#C66A3D] border border-[#B9A995]/30 flex items-center justify-center">
+              <Sparkles size={20} />
             </div>
-            <h2 className="text-2xl font-black text-white">Our Vision</h2>
-            <p className="text-sm text-zinc-300 leading-relaxed">
-              To set the global benchmark for creative performance marketing by fusing scientific data attribution with cinematic storytelling and sub-second web engineering.
+            <h2 className="font-editorial text-3xl font-normal text-[#24221F]">Our Philosophy</h2>
+            <p className="text-sm sm:text-base text-[#5A5752] font-light leading-relaxed">
+              We treat design as an architectural discipline—uniting editorial typography, warm natural palettes, and sub-second web engineering into cohesive brand worlds.
             </p>
           </div>
         </div>
       </section>
 
-      {/* Team Section */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-24" id="team">
-        <div className="text-center mb-16">
-          <span className="text-xs font-bold uppercase tracking-widest text-agency-purple">
-            Leadership &amp; Talent
-          </span>
-          <h2 className="text-3xl sm:text-5xl font-black text-white tracking-tight mt-2">
-            Meet Our Core Strategists
+      {/* Core Leadership & Team */}
+      <section className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 mt-24" id="team">
+        <div className="max-w-2xl mb-14">
+          <div className="flex items-center gap-2 mb-3">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#C66A3D]" />
+            <span className="text-xs uppercase tracking-[0.2em] font-semibold text-[#78726A]">
+              Leadership &amp; Practice
+            </span>
+          </div>
+          <h2 className="font-editorial text-4xl sm:text-5xl font-normal text-[#24221F] tracking-tight">
+            The minds behind the <span className="italic text-[#C66A3D]">studio</span>.
           </h2>
-          <p className="mt-3 text-sm text-zinc-400 max-w-xl mx-auto">
-            Seasoned practitioners who have led growth across top consumer brands and fast-scaling tech companies.
-          </p>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
           {agencyTeamMembers.map((member) => (
             <div
               key={member.id}
-              className="card-glass rounded-3xl p-6 text-center card-glass-hover flex flex-col items-center justify-between"
+              className="rounded-[28px] p-8 bg-[#FFFFFF] border border-[#B9A995]/30 shadow-[0_10px_30px_-10px_rgba(36,34,31,0.05)] hover:border-[#C66A3D]/40 transition-all duration-300 flex flex-col justify-between"
             >
               <div>
-                <div className="w-20 h-20 rounded-2xl bg-agency-gradient flex items-center justify-center font-black text-2xl text-white shadow-xl shadow-agency-orange/20 mb-4 mx-auto">
+                <div className="w-16 h-16 rounded-2xl bg-[#E8DDCB] border border-[#B9A995]/30 flex items-center justify-center font-editorial italic text-2xl text-[#C66A3D] mb-6">
                   {member.name.charAt(0)}
                 </div>
-                <h3 className="text-lg font-bold text-white">{member.name}</h3>
-                <div className="text-xs font-semibold text-agency-orange mt-1">
+                <h3 className="font-editorial text-2xl font-normal text-[#24221F]">{member.name}</h3>
+                <div className="text-[11px] uppercase tracking-[0.16em] font-semibold text-[#C66A3D] mt-1">
                   {member.role}
                 </div>
-                <p className="text-xs text-zinc-400 mt-4 leading-relaxed">
+                <p className="text-xs sm:text-sm text-[#5A5752] font-light mt-4 leading-relaxed">
                   {member.bio}
                 </p>
               </div>
@@ -109,32 +120,33 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* Why Work With Us CTA */}
-      <section className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 mt-24 text-center">
-        <div className="rounded-3xl card-glass p-10 sm:p-14 border border-agency-orange/20 relative overflow-hidden">
-          <h2 className="text-3xl sm:text-4xl font-black text-white uppercase tracking-tight">
-            Ready to partner with a team that treats your ad budget like our own?
+      {/* Bottom CTA */}
+      <section className="max-w-4xl mx-auto px-6 sm:px-8 mt-28 text-center">
+        <div className="rounded-[32px] p-12 sm:p-16 bg-[#FFFFFF] border border-[#B9A995]/30 shadow-[0_20px_50px_-15px_rgba(36,34,31,0.08)] space-y-6">
+          <h2 className="font-editorial text-3xl sm:text-5xl font-normal text-[#24221F] tracking-tight">
+            Ready to craft something <span className="italic text-[#C66A3D]">lasting</span>?
           </h2>
-          <p className="mt-4 text-sm sm:text-base text-zinc-300 max-w-2xl mx-auto">
-            Let&apos;s evaluate your current growth bottlenecks and unlock your brand&apos;s next revenue phase.
+          <p className="text-sm sm:text-base text-[#5A5752] font-light max-w-xl mx-auto">
+            Let&apos;s evaluate your brand architecture and chart your next phase of considered growth.
           </p>
-          <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4">
+          <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-4">
             <Link
               href="/contact"
-              className="px-8 py-3.5 rounded-full bg-agency-gradient text-white text-xs font-bold uppercase tracking-wider shadow-xl shadow-agency-orange/25"
+              className="inline-flex items-center gap-2 px-8 py-4 rounded-full bg-[#C66A3D] hover:bg-[#B25C31] text-white text-xs font-semibold uppercase tracking-wider shadow-[0_8px_20px_rgba(198,106,61,0.25)] transition-all"
             >
-              Start Your Project With Us
+              <span>Start a Project</span>
+              <ArrowUpRight size={14} />
             </Link>
             <Link
-              href="/pricing"
-              className="px-8 py-3.5 rounded-full bg-white/10 hover:bg-white/15 text-white text-xs font-bold uppercase tracking-wider"
+              href="/portfolio"
+              className="px-8 py-4 rounded-full bg-[#F5F0E7] hover:bg-[#E8DDCB] border border-[#B9A995]/30 text-[#24221F] text-xs font-semibold uppercase tracking-wider transition-all"
             >
-              View Monthly Packages
+              View Selected Work
             </Link>
           </div>
         </div>
       </section>
+
     </div>
   );
 }
-

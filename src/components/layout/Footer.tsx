@@ -3,18 +3,7 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import {
-  ArrowRight,
-  Mail,
-  Phone,
-  MapPin,
-  Instagram,
-  Linkedin,
-  Twitter,
-  Youtube,
-  CheckCircle2,
-  ShieldCheck
-} from "lucide-react";
+import { ArrowUpRight, ArrowRight, CheckCircle2 } from "lucide-react";
 
 export function Footer() {
   const [email, setEmail] = useState("");
@@ -47,156 +36,149 @@ export function Footer() {
   };
 
   return (
-    <footer className="bg-agency-darker border-t border-white/10 pt-20 pb-12 text-zinc-400">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Top Newsletter CTA Banner */}
-        <div className="relative rounded-3xl bg-gradient-to-r from-agency-card to-[#1a1429] border border-white/10 p-8 md:p-12 mb-20 overflow-hidden">
-          <div className="absolute top-0 right-0 w-96 h-96 bg-agency-orange/10 rounded-full blur-3xl pointer-events-none"></div>
-          <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-            <div className="lg:col-span-7">
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-agency-orange/10 text-agency-orange border border-agency-orange/20 mb-3">
-                <ShieldCheck size={13} /> High-ROI Agency Insights
-              </span>
-              <h3 className="text-2xl md:text-3xl font-extrabold text-white tracking-tight">
-                Get monthly growth playbooks used to generate ₹45Cr+
-              </h3>
-              <p className="mt-2 text-zinc-400 text-sm max-w-xl">
-                Zero spam. Only actionable creative testing frameworks, ad algorithms teardowns, and high-converting marketing strategies.
-              </p>
-            </div>
-            <div className="lg:col-span-5">
-              {subscribed ? (
-                <div className="flex items-center gap-2 p-4 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 font-semibold text-sm">
-                  <CheckCircle2 size={18} />
-                  <span>You are subscribed! Check your inbox for our Q4 growth guide.</span>
-                </div>
-              ) : (
-                <form onSubmit={handleSubscribe} className="flex flex-col sm:flex-row gap-2">
-                  <input
-                    type="email"
-                    required
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                    placeholder="Enter your work email..."
-                    className="flex-1 bg-black/50 border border-white/15 rounded-xl px-4 py-3 text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-agency-orange transition-colors"
-                  />
-                  <button
-                    type="submit"
-                    disabled={loading}
-                    className="px-6 py-3 rounded-xl bg-agency-gradient text-white text-sm font-bold shadow-lg shadow-agency-orange/25 hover:opacity-95 transition-all flex items-center justify-center gap-2"
-                  >
-                    <span>{loading ? "Joining..." : "Subscribe"}</span>
-                    <ArrowRight size={14} />
-                  </button>
-                </form>
-              )}
-            </div>
+    <footer className="bg-[#24221F] text-[#B9A995] pt-24 pb-12 border-t border-[#383531]">
+      <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
+        
+        {/* Top Studio Statement & Terracotta CTA */}
+        <div className="pb-20 border-b border-[#383531] grid grid-cols-1 lg:grid-cols-12 gap-12 items-end">
+          <div className="lg:col-span-8">
+            <span className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[#C66A3D] block mb-4">
+              Initiate a Commission
+            </span>
+            <h2 className="font-editorial text-4xl sm:text-6xl lg:text-7xl font-normal text-[#F5F0E7] tracking-tight leading-[1.05]">
+              Let&apos;s build something <br />
+              <span className="italic text-[#C66A3D] font-normal">genuinely extraordinary</span> together.
+            </h2>
+          </div>
+
+          <div className="lg:col-span-4 flex flex-col sm:items-start lg:items-end gap-4">
+            <p className="text-xs sm:text-sm text-[#B9A995] font-light max-w-sm sm:text-left lg:text-right">
+              We take on a curated number of identity and digital projects per quarter to maintain uncompromising craft.
+            </p>
+            <Link
+              href="/contact"
+              className="inline-flex items-center gap-2 px-8 py-4 rounded-full text-xs font-semibold uppercase tracking-wider text-white bg-[#C66A3D] hover:bg-[#B25C31] shadow-[0_8px_25px_rgba(198,106,61,0.35)] transition-all duration-300 group"
+            >
+              <span>Start a Project</span>
+              <ArrowUpRight size={15} className="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+            </Link>
           </div>
         </div>
 
-        {/* Main Footer Links */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 pb-16 border-b border-white/10">
-          {/* Brand Info */}
-          <div className="lg:col-span-2 space-y-5">
-            <Link href="/" className="flex items-center gap-2">
-              <div className="w-10 h-10 rounded-xl bg-agency-gradient flex items-center justify-center font-black text-white text-xl shadow-lg">
-                S
-              </div>
-              <span className="font-extrabold text-2xl tracking-tight text-white">
+        {/* Middle Columns: Studio Information & Navigation */}
+        <div className="py-16 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-12 border-b border-[#383531]">
+          
+          {/* Logo & Philosophy */}
+          <div className="lg:col-span-4 space-y-5">
+            <Link href="/" className="inline-flex items-center gap-2">
+              <span className="font-editorial text-2xl font-normal tracking-tight text-[#F5F0E7]">
                 SNAPSEE
               </span>
+              <span className="w-1.5 h-1.5 rounded-full bg-[#C66A3D]" />
             </Link>
-            <p className="text-zinc-400 text-sm leading-relaxed max-w-sm">
-              We don&apos;t just run ads. We build brands that grow. From performance marketing and viral reels to full-funnel CRO and high-converting websites.
+
+            <p className="text-xs sm:text-sm text-[#A89A88] leading-relaxed font-light max-w-sm">
+              An independent branding and digital design studio. Creating thoughtful visual identities, architectural web flagships, and tactile design systems.
             </p>
-            <div className="space-y-2 text-sm text-zinc-300">
-              <div className="flex items-center gap-2.5">
-                <MapPin size={16} className="text-agency-orange" />
-                <span>Cyber City Hub, Gurugram / Mumbai / Bangalore</span>
-              </div>
-              <div className="flex items-center gap-2.5">
-                <Mail size={16} className="text-agency-purple" />
-                <a
-                  href="mailto:snapsee@snapseeh.site"
-                  className="hover:text-white transition-colors"
-                >
+
+            <div className="pt-2 text-xs space-y-1.5 text-[#E8DDCB]">
+              <div className="flex items-center gap-2">
+                <span className="text-[#C66A3D] font-mono">E:</span>
+                <a href="mailto:snapsee@snapseeh.site" className="hover:text-white transition-colors">
                   snapsee@snapseeh.site
                 </a>
               </div>
-              <div className="flex items-center gap-2.5">
-                <Phone size={16} className="text-emerald-400" />
-                <a href="tel:+919695478967" className="hover:text-white">+91 96954 78967</a>
+              <div className="flex items-center gap-2">
+                <span className="text-[#C66A3D] font-mono">T:</span>
+                <a href="tel:+919695478967" className="hover:text-white transition-colors">
+                  +91 96954 78967
+                </a>
               </div>
             </div>
           </div>
 
-          {/* Core Services */}
-          <div>
-            <h4 className="text-white font-bold text-sm tracking-wider uppercase mb-4">
-              Core Services
+          {/* Navigation */}
+          <div className="lg:col-span-2 space-y-4">
+            <h4 className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#F5F0E7]">
+              Navigation
             </h4>
-            <ul className="space-y-2.5 text-sm">
-              <li><Link href="/services#meta-ads" className="hover:text-agency-orange transition-colors">Meta Ads (FB & IG)</Link></li>
-              <li><Link href="/services#google-ads" className="hover:text-agency-orange transition-colors">Google & PMax Ads</Link></li>
-              <li><Link href="/services#lead-generation" className="hover:text-agency-orange transition-colors">B2B Lead Generation</Link></li>
-              <li><Link href="/services#video-editing-reels" className="hover:text-agency-orange transition-colors">Reels & Viral Video</Link></li>
-              <li><Link href="/services#search-engine-optimization" className="hover:text-agency-orange transition-colors">SEO & Content Growth</Link></li>
-              <li><Link href="/services#website-development" className="hover:text-agency-orange transition-colors">High-Converting Web Dev</Link></li>
-              <li><Link href="/services" className="text-agency-orange font-semibold flex items-center gap-1 hover:underline">View All 14 Services →</Link></li>
+            <ul className="space-y-2.5 text-xs text-[#B9A995]">
+              <li><Link href="/" className="hover:text-white transition-colors">Home</Link></li>
+              <li><Link href="/portfolio" className="hover:text-white transition-colors">Selected Work</Link></li>
+              <li><Link href="/about" className="hover:text-white transition-colors">The Studio</Link></li>
+              <li><Link href="/services" className="hover:text-white transition-colors">Services</Link></li>
+              <li><Link href="/contact" className="hover:text-white transition-colors">Inquiries</Link></li>
             </ul>
           </div>
 
-          {/* Pricing & Work */}
-          <div>
-            <h4 className="text-white font-bold text-sm tracking-wider uppercase mb-4">
-              Packages & Work
+          {/* Capabilities */}
+          <div className="lg:col-span-3 space-y-4">
+            <h4 className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#F5F0E7]">
+              Disciplines
             </h4>
-            <ul className="space-y-2.5 text-sm">
-              <li><Link href="/pricing#starter" className="hover:text-agency-orange transition-colors">Starter Plan (₹9,999/mo)</Link></li>
-              <li><Link href="/pricing#growth" className="hover:text-agency-orange transition-colors">Growth Plan (₹19,999/mo)</Link></li>
-              <li><Link href="/pricing#premium" className="hover:text-agency-orange transition-colors">Premium Plan (₹39,999/mo)</Link></li>
-              <li><Link href="/pricing#compare" className="hover:text-agency-orange transition-colors">Plan Comparison Table</Link></li>
-              <li><Link href="/portfolio" className="hover:text-agency-orange transition-colors">Case Studies & Metrics</Link></li>
-              <li><Link href="/contact" className="hover:text-agency-orange transition-colors">Custom Retainer Quote</Link></li>
+            <ul className="space-y-2.5 text-xs text-[#B9A995]">
+              <li><Link href="/services#brand-identity" className="hover:text-white transition-colors">Brand Identity</Link></li>
+              <li><Link href="/services#web-design" className="hover:text-white transition-colors">Editorial Web Design</Link></li>
+              <li><Link href="/services#product-design" className="hover:text-white transition-colors">Digital Product Design</Link></li>
+              <li><Link href="/services#motion-design" className="hover:text-white transition-colors">Motion &amp; 3D Visuals</Link></li>
+              <li><Link href="/services" className="hover:text-white transition-colors">Design Systems &amp; Guidelines</Link></li>
             </ul>
           </div>
 
-          {/* Company & Legal */}
-          <div>
-            <h4 className="text-white font-bold text-sm tracking-wider uppercase mb-4">
-              Company
+          {/* Journal Newsletter */}
+          <div className="lg:col-span-3 space-y-4">
+            <h4 className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#F5F0E7]">
+              Studio Dispatch
             </h4>
-            <ul className="space-y-2.5 text-sm">
-              <li><Link href="/about" className="hover:text-white transition-colors">About Our Agency</Link></li>
-              <li><Link href="/about#team" className="hover:text-white transition-colors">Leadership & Team</Link></li>
-              <li><Link href="/faq" className="hover:text-white transition-colors">Agency FAQs</Link></li>
-              <li><Link href="/terms" className="hover:text-white transition-colors">Terms of Service</Link></li>
-              <li><Link href="/privacy" className="hover:text-white transition-colors">Privacy Policy</Link></li>
-              <li><Link href="/admin/login" className="text-xs text-zinc-500 hover:text-zinc-300">Admin Portal Login</Link></li>
-            </ul>
+            <p className="text-xs text-[#A89A88] font-light leading-relaxed">
+              Occasional essays on design criticism, typography specimens, and studio case studies.
+            </p>
+
+            {subscribed ? (
+              <div className="p-3 rounded-xl bg-[#2D2A26] border border-[#C66A3D]/40 text-xs text-[#C66A3D] flex items-center gap-2">
+                <CheckCircle2 size={15} />
+                <span>Subscribed to Studio Dispatch</span>
+              </div>
+            ) : (
+              <form onSubmit={handleSubscribe} className="flex items-center gap-2">
+                <input
+                  type="email"
+                  required
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  placeholder="Your email address"
+                  className="w-full bg-[#1A1816] border border-[#383531] rounded-full px-4 py-2.5 text-xs text-[#F5F0E7] placeholder-[#78726A] focus:outline-none focus:border-[#C66A3D] transition-colors"
+                />
+                <button
+                  type="submit"
+                  disabled={loading}
+                  aria-label="Subscribe"
+                  className="p-2.5 rounded-full bg-[#C66A3D] text-white hover:bg-[#B25C31] transition-colors shrink-0"
+                >
+                  <ArrowRight size={13} />
+                </button>
+              </form>
+            )}
           </div>
+
         </div>
 
-        {/* Bottom Disclaimer & Copyright */}
-        <div className="pt-8 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-zinc-500">
+        {/* Bottom Bar: Copyright & Location Credits */}
+        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#78726A]">
           <p>
-            © {new Date().getFullYear()} Snapsee Advertising Agency Pvt. Ltd. All rights reserved.
+            &copy; {new Date().getFullYear()} Snapsee Studio Pvt. Ltd. All rights reserved.
           </p>
+
           <div className="flex items-center gap-6">
-            <span className="text-zinc-400">18% GST Applicable</span>
+            <Link href="/terms" className="hover:text-[#B9A995] transition-colors">Terms of Service</Link>
             <span>•</span>
-            <span className="text-zinc-400">Ad Spends Billed Directly to Platforms</span>
+            <Link href="/privacy" className="hover:text-[#B9A995] transition-colors">Privacy Policy</Link>
             <span>•</span>
-            <div className="flex items-center gap-3">
-              <a href="#" className="hover:text-agency-orange transition-colors" aria-label="Instagram"><Instagram size={16} /></a>
-              <a href="#" className="hover:text-agency-purple transition-colors" aria-label="LinkedIn"><Linkedin size={16} /></a>
-              <a href="#" className="hover:text-sky-400 transition-colors" aria-label="Twitter"><Twitter size={16} /></a>
-              <a href="#" className="hover:text-red-500 transition-colors" aria-label="YouTube"><Youtube size={16} /></a>
-            </div>
+            <Link href="/admin/login" className="hover:text-[#B9A995] transition-colors text-[10px]">Portal</Link>
           </div>
         </div>
+
       </div>
     </footer>
   );
 }
-

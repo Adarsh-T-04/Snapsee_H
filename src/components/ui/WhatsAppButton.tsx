@@ -13,7 +13,7 @@ export function WhatsAppButton() {
   const phoneNumber = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "919695478967";
   const defaultMessage = encodeURIComponent(
     process.env.NEXT_PUBLIC_WHATSAPP_DEFAULT_MESSAGE || 
-    "Hi Snapsee Agency team! I want to grow my business and would like to discuss digital advertising packages."
+    "Hello Snapsee Studio! I would like to inquire about initiating a brand or digital design project."
   );
 
   const whatsappUrl = `https://wa.me/${phoneNumber}?text=${defaultMessage}`;
@@ -21,24 +21,19 @@ export function WhatsAppButton() {
   return (
     <div className="fixed bottom-6 right-6 z-50 flex items-center group">
       {/* Tooltip hint on hover */}
-      <span className="hidden sm:inline-block mr-3 px-3.5 py-1.5 rounded-full bg-agency-darker/90 border border-emerald-500/30 text-emerald-400 text-xs font-semibold shadow-xl backdrop-blur-md opacity-0 group-hover:opacity-100 transition-opacity duration-200">
-        Chat with our growth directors
+      <span className="hidden sm:inline-block mr-3 px-4 py-2 rounded-full bg-[#FFFFFF] border border-[#B9A995]/30 text-[#24221F] text-xs font-medium shadow-[0_10px_25px_-5px_rgba(36,34,31,0.08)] opacity-0 group-hover:opacity-100 transition-opacity duration-200">
+        Inquire via WhatsApp
       </span>
 
       <a
         href={whatsappUrl}
         target="_blank"
         rel="noopener noreferrer"
-        aria-label="Chat on WhatsApp"
-        className="relative flex items-center justify-center w-14 h-14 rounded-full bg-emerald-500 hover:bg-emerald-600 text-white shadow-2xl shadow-emerald-500/40 hover:scale-110 active:scale-95 transition-all duration-300"
+        aria-label="Inquire via WhatsApp"
+        className="relative flex items-center justify-center w-13 h-13 p-3.5 rounded-full bg-[#C66A3D] hover:bg-[#B25C31] text-white shadow-[0_10px_25px_rgba(198,106,61,0.35)] hover:scale-105 active:scale-95 transition-all duration-300"
       >
-        <span className="absolute -top-1 -right-1 flex h-3.5 w-3.5">
-          <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-300 opacity-75"></span>
-          <span className="relative inline-flex rounded-full h-3.5 w-3.5 bg-emerald-400"></span>
-        </span>
-        <MessageCircle size={28} className="fill-white/20" />
+        <MessageCircle size={22} className="fill-white/10" />
       </a>
     </div>
   );
 }
-
