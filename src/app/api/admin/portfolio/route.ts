@@ -1,12 +1,10 @@
 import { NextRequest, NextResponse } from "next/server";
 import { dbService } from "@/lib/db-service";
-import { getAdminSession } from "@/lib/auth";
+import { requireAdminSession, verifyCsrfOrigin } from "@/lib/auth";
 
 export async function GET() {
-  const session = await getAdminSession();
-  if (!session) {
-    return NextResponse.json({ success: false, message: "Unauthorized" }, { status: 401 });
-  }
+  const auth = await requireAdminSession(["SUPERADMIN"]);
+  if (auth.errorResponse) return auth.errorResponse;
 
   try {
     const projects = await dbService.getProjects();
@@ -17,10 +15,12 @@ export async function GET() {
 }
 
 export async function POST(req: NextRequest) {
-  const session = await getAdminSession();
-  if (!session) {
-    return NextResponse.json({ success: false, message: "Unauthorized" }, { status: 401 });
+  if (!verifyCsrfOrigin(req)) {
+    return NextResponse.json({ success: false, message: "Forbidden: Invalid request origin" }, { status: 403 });
   }
+
+  const auth = await requireAdminSession(["SUPERADMIN"]);
+  if (auth.errorResponse) return auth.errorResponse;
 
   try {
     const body = await req.json();
@@ -47,10 +47,12 @@ export async function POST(req: NextRequest) {
 }
 
 export async function PATCH(req: NextRequest) {
-  const session = await getAdminSession();
-  if (!session) {
-    return NextResponse.json({ success: false, message: "Unauthorized" }, { status: 401 });
+  if (!verifyCsrfOrigin(req)) {
+    return NextResponse.json({ success: false, message: "Forbidden: Invalid request origin" }, { status: 403 });
   }
+
+  const auth = await requireAdminSession(["SUPERADMIN"]);
+  if (auth.errorResponse) return auth.errorResponse;
 
   try {
     const { id, ...data } = await req.json();
@@ -63,10 +65,12 @@ export async function PATCH(req: NextRequest) {
 }
 
 export async function DELETE(req: NextRequest) {
-  const session = await getAdminSession();
-  if (!session) {
-    return NextResponse.json({ success: false, message: "Unauthorized" }, { status: 401 });
+  if (!verifyCsrfOrigin(req)) {
+    return NextResponse.json({ success: false, message: "Forbidden: Invalid request origin" }, { status: 403 });
   }
+
+  const auth = await requireAdminSession(["SUPERADMIN"]);
+  if (auth.errorResponse) return auth.errorResponse;
 
   const { searchParams } = new URL(req.url);
   const id = searchParams.get("id");
@@ -81,4 +85,3 @@ export async function DELETE(req: NextRequest) {
     return NextResponse.json({ success: false, message: "Delete failed" }, { status: 500 });
   }
 }
-

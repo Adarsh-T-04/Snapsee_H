@@ -1,12 +1,10 @@
 import { NextResponse } from "next/server";
 import { dbService } from "@/lib/db-service";
-import { getAdminSession } from "@/lib/auth";
+import { requireAdminSession } from "@/lib/auth";
 
 export async function GET() {
-  const session = await getAdminSession();
-  if (!session) {
-    return NextResponse.json({ success: false, message: "Unauthorized" }, { status: 401 });
-  }
+  const auth = await requireAdminSession(["SUPERADMIN"]);
+  if (auth.errorResponse) return auth.errorResponse;
 
   try {
     const stats = await dbService.getDashboardStats();
@@ -15,4 +13,3 @@ export async function GET() {
     return NextResponse.json({ success: false, message: "Failed to load dashboard metrics" }, { status: 500 });
   }
 }
-

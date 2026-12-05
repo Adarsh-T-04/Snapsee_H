@@ -1,12 +1,10 @@
 import { NextRequest, NextResponse } from "next/server";
 import { dbService } from "@/lib/db-service";
-import { getAdminSession } from "@/lib/auth";
+import { requireAdminSession, verifyCsrfOrigin } from "@/lib/auth";
 
 export async function GET() {
-  const session = await getAdminSession();
-  if (!session) {
-    return NextResponse.json({ success: false, message: "Unauthorized" }, { status: 401 });
-  }
+  const auth = await requireAdminSession(["SUPERADMIN"]);
+  if (auth.errorResponse) return auth.errorResponse;
 
   try {
     const clients = await dbService.getClients();
@@ -17,10 +15,12 @@ export async function GET() {
 }
 
 export async function POST(req: NextRequest) {
-  const session = await getAdminSession();
-  if (!session) {
-    return NextResponse.json({ success: false, message: "Unauthorized" }, { status: 401 });
+  if (!verifyCsrfOrigin(req)) {
+    return NextResponse.json({ success: false, message: "Forbidden: Invalid request origin" }, { status: 403 });
   }
+
+  const auth = await requireAdminSession(["SUPERADMIN"]);
+  if (auth.errorResponse) return auth.errorResponse;
 
   try {
     const body = await req.json();
@@ -42,4 +42,3 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ success: false, message }, { status: 400 });
   }
 }
-

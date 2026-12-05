@@ -1,4 +1,4 @@
-// IP-based sliding window rate limiter for API protection
+// Sliding-window rate limiter with automatic stale-entry cleanup
 interface RateLimitRecord {
   count: number;
   resetAt: number;
@@ -6,31 +6,48 @@ interface RateLimitRecord {
 
 const rateLimitMap = new Map<string, RateLimitRecord>();
 
-export function checkRateLimit(
-  ip: string,
-  limit: number = 5,
-  windowMs: number = 60 * 1000 // 1 minute
-): { allowed: boolean; remaining: number } {
-  const now = Date.now();
-  const record = rateLimitMap.get(ip);
+function cleanupExpired(now: number) {
+  if (rateLimitMap.size < 500) return;
+  for (const [key, rec] of Array.from(rateLimitMap.entries())) {
+    if (now > rec.resetAt) {
+      rateLimitMap.delete(key);
+    }
+  }
+}
 
-  // If no record or expired, reset
+export function checkRateLimit(
+  key: string,
+  limit: number = 5,
+  windowMs: number = 60 * 1000
+): { allowed: boolean; remaining: number; retryAfterSeconds: number } {
+  const now = Date.now();
+  cleanupExpired(now);
+
+  const record = rateLimitMap.get(key);
+
   if (!record || now > record.resetAt) {
-    rateLimitMap.set(ip, {
+    rateLimitMap.set(key, {
       count: 1,
       resetAt: now + windowMs,
     });
-    return { allowed: true, remaining: limit - 1 };
+    return {
+      allowed: true,
+      remaining: Math.max(0, limit - 1),
+      retryAfterSeconds: Math.ceil(windowMs / 1000),
+    };
   }
 
-  // If over limit, block
+  const retryAfterSeconds = Math.max(1, Math.ceil((record.resetAt - now) / 1000));
+
   if (record.count >= limit) {
-    return { allowed: false, remaining: 0 };
+    return { allowed: false, remaining: 0, retryAfterSeconds };
   }
 
-  // Increment
   record.count += 1;
-  rateLimitMap.set(ip, record);
-  return { allowed: true, remaining: limit - record.count };
+  rateLimitMap.set(key, record);
+  return {
+    allowed: true,
+    remaining: Math.max(0, limit - record.count),
+    retryAfterSeconds,
+  };
 }
-

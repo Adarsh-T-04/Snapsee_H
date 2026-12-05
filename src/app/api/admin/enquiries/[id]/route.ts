@@ -1,16 +1,14 @@
 import { NextRequest, NextResponse } from "next/server";
 import { dbService } from "@/lib/db-service";
-import { getAdminSession } from "@/lib/auth";
+import { requireAdminSession, verifyCsrfOrigin } from "@/lib/auth";
 import { EnquiryStatus } from "@/types";
 
 export async function GET(
   req: NextRequest,
   { params }: { params: { id: string } }
 ) {
-  const session = await getAdminSession();
-  if (!session) {
-    return NextResponse.json({ success: false, message: "Unauthorized" }, { status: 401 });
-  }
+  const auth = await requireAdminSession(["SUPERADMIN"]);
+  if (auth.errorResponse) return auth.errorResponse;
 
   const enquiry = await dbService.getEnquiryById(params.id);
   if (!enquiry) {
@@ -24,10 +22,12 @@ export async function PATCH(
   req: NextRequest,
   { params }: { params: { id: string } }
 ) {
-  const session = await getAdminSession();
-  if (!session) {
-    return NextResponse.json({ success: false, message: "Unauthorized" }, { status: 401 });
+  if (!verifyCsrfOrigin(req)) {
+    return NextResponse.json({ success: false, message: "Forbidden: Invalid request origin" }, { status: 403 });
   }
+
+  const auth = await requireAdminSession(["SUPERADMIN"]);
+  if (auth.errorResponse) return auth.errorResponse;
 
   try {
     const { status, assignedToName } = await req.json();
@@ -52,10 +52,12 @@ export async function DELETE(
   req: NextRequest,
   { params }: { params: { id: string } }
 ) {
-  const session = await getAdminSession();
-  if (!session) {
-    return NextResponse.json({ success: false, message: "Unauthorized" }, { status: 401 });
+  if (!verifyCsrfOrigin(req)) {
+    return NextResponse.json({ success: false, message: "Forbidden: Invalid request origin" }, { status: 403 });
   }
+
+  const auth = await requireAdminSession(["SUPERADMIN"]);
+  if (auth.errorResponse) return auth.errorResponse;
 
   try {
     await dbService.deleteEnquiry(params.id);
@@ -64,4 +66,3 @@ export async function DELETE(
     return NextResponse.json({ success: false, message: "Failed to delete" }, { status: 500 });
   }
 }
-

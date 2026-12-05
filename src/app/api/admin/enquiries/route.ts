@@ -1,12 +1,10 @@
 import { NextRequest, NextResponse } from "next/server";
 import { dbService } from "@/lib/db-service";
-import { getAdminSession } from "@/lib/auth";
+import { requireAdminSession } from "@/lib/auth";
 
 export async function GET(req: NextRequest) {
-  const session = await getAdminSession();
-  if (!session) {
-    return NextResponse.json({ success: false, message: "Unauthorized" }, { status: 401 });
-  }
+  const auth = await requireAdminSession(["SUPERADMIN"]);
+  if (auth.errorResponse) return auth.errorResponse;
 
   const { searchParams } = new URL(req.url);
   const status = searchParams.get("status") || "ALL";
@@ -16,7 +14,6 @@ export async function GET(req: NextRequest) {
   try {
     const enquiries = await dbService.getEnquiries({ status, search });
 
-    // CSV Export option
     if (format === "csv") {
       const headers = [
         "Enquiry ID",
@@ -69,4 +66,3 @@ export async function GET(req: NextRequest) {
     return NextResponse.json({ success: false, message: "Failed to fetch enquiries" }, { status: 500 });
   }
 }
-

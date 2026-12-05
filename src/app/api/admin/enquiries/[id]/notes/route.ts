@@ -1,19 +1,22 @@
 import { NextRequest, NextResponse } from "next/server";
 import { dbService } from "@/lib/db-service";
-import { getAdminSession } from "@/lib/auth";
+import { requireAdminSession, verifyCsrfOrigin } from "@/lib/auth";
 
 export async function POST(
   req: NextRequest,
   { params }: { params: { id: string } }
 ) {
-  const session = await getAdminSession();
-  if (!session) {
-    return NextResponse.json({ success: false, message: "Unauthorized" }, { status: 401 });
+  if (!verifyCsrfOrigin(req)) {
+    return NextResponse.json({ success: false, message: "Forbidden: Invalid request origin" }, { status: 403 });
   }
+
+  const auth = await requireAdminSession(["SUPERADMIN"]);
+  if (auth.errorResponse) return auth.errorResponse;
+  const { session } = auth;
 
   try {
     const { content } = await req.json();
-    if (!content || !content.trim()) {
+    if (!content || typeof content !== "string" || !content.trim()) {
       return NextResponse.json({ success: false, message: "Note content cannot be empty" }, { status: 400 });
     }
 
@@ -29,4 +32,3 @@ export async function POST(
     return NextResponse.json({ success: false, message }, { status: 400 });
   }
 }
-
